@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAPPYY BIRTHDAY TO UU RIFAA 🌸</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+<style>
+body {
+  overflow: hidden;
+}
+
+/* 🌿 RANTING */
+.branch {
+  position: fixed;
+  top: 0;
+  width: 35vw;
+  height: 100vh;
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.branch.left {
+  left: -40vw;
+  background-image: url('https://i.imgur.com/F0wJp2U.png');
+  animation: masukKiri 2s forwards;
+}
+
+.branch.right {
+  right: -40vw;
+  background-image: url('https://i.imgur.com/QD9Q0ZP.png');
+  animation: masukKanan 2s forwards;
+}
+
+@keyframes masukKiri {
+  to { left: 0; }
+}
+@keyframes masukKanan {
+  to { right: 0; }
+}
+
+/* 🌸 CONTAINER BUNGA */
+#flowers {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 🌸 BUNGA UMUM */
+.flower {
+  position: absolute;
+  opacity: 0.9;
+}
+
+/* dari atas */
+@keyframes jatuh {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity:0; }
+  20% { opacity:1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity:0; }
+}
+
+/* dari bawah */
+@keyframes naik {
+  0% { transform: translateY(0) scale(0.5); opacity:0; }
+  20% { opacity:1; }
+  100% { transform: translateY(-110vh) scale(1.2) rotate(360deg); opacity:0; }
+}
+</style>
+</head>
+
+<body
+class="flex justify-center items-center h-screen bg-cover bg-center"
+style="background-image:url(https://images.unsplash.com/photo-1543157145-f78c636d023d?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);"
+>
+
+<!-- 🎵 MUSIK -->
+<audio id="musik" loop>
+  <source src="LAGU.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🌿 RANTING -->
+<div id="ranting"></div>
+
+<!-- 🌸 BUNGA -->
+<div id="flowers"></div>
+
+<!-- 💌 KARTU -->
+<div id="kartu"
+class="bg-white border-4 border-pink-300 px-8 py-6 rounded-xl shadow-lg text-center animate__animated animate__backInDown m-6 w-80 relative z-10">
+
+<h1 class="text-2xl font-semibold">HAPPY BIRTHDAY TO UUU RIFAAA 🌸</h1>
+<h1 class="text-4xl text-pink-500 font-bold animate__animated animate__heartBeat animate__infinite">
+RIFAAA
+</h1>
+
+<button onclick="mulai()"
+class="mt-5 w-full bg-pink-600 text-white p-2 rounded hover:bg-pink-900 transition animate__animated animate__tada">
+OPEN HERE 🌸
+</button>
+
+</div>
+
+<script>
+const bungaList = ['🌸','🌺','🌷','💐','🌼'];
+
+/* 🌿 tampilkan ranting */
+function tampilkanRanting() {
+  document.getElementById("ranting").innerHTML = `
+    <div class="branch left"></div>
+    <div class="branch right"></div>
+  `;
+}
+
+/* 🌸 bunga dari atas */
+function bungaAtas() {
+  const container = document.getElementById("flowers");
+  setInterval(() => {
+    const bunga = document.createElement("div");
+    bunga.className = "flower";
+    bunga.innerText = bungaList[Math.floor(Math.random()*bungaList.length)];
+    bunga.style.left = Math.random()*100+"vw";
+    bunga.style.fontSize = (window.innerWidth<768?30:45)+"px";
+    bunga.style.animation = `jatuh ${6+Math.random()*4}s linear`;
+    container.appendChild(bunga);
+    setTimeout(()=>bunga.remove(),10000);
+  }, 250);
+}
+
+/* 🌸 bunga dari bawah */
+function bungaBawah() {
+  const container = document.getElementById("flowers");
+  setInterval(() => {
+    const bunga = document.createElement("div");
+    bunga.className = "flower";
+    bunga.innerText = bungaList[Math.floor(Math.random()*bungaList.length)];
+    bunga.style.left = Math.random()*100+"vw";
+    bunga.style.bottom = "-50px";
+    bunga.style.fontSize = (window.innerWidth<768?35:50)+"px";
+    bunga.style.animation = `naik ${7+Math.random()*4}s linear`;
+    container.appendChild(bunga);
+    setTimeout(()=>bunga.remove(),10000);
+  }, 300);
+}
+
+/* ▶️ START SEMUA */
+function mulai() {
+  // musik
+  const musik = document.getElementById("musik");
+  musik.volume = 0.4;
+  musik.play();
+
+  tampilkanRanting();
+  bungaAtas();
+  bungaBawah();
+
+  setTimeout(tampilkanPesan, 2500);
+}
+
+/* 💬 PESAN */
+function tampilkanPesan() {
+  document.getElementById("kartu").innerHTML = `
+  <h1 class="text-sm animate__animated animate__fadeInUp">
+    TO UUU <br><br>
+    Hari ini hari apaaa?
+    yaaa today is birthday to uuuu ripaa 🌸
+    happy twentiesss yaa :)<br><br>
+
+    Di umur yang ke 20 iniii bisa di lancarkan dan di permudah semuanyaa yaa faa,
+    di permudah semuanya, di lancarkan semua urusan lo yaa faa,
+    terwujud semua whilist yang lo inginkan,
+    mendapatkan apa yang lo inginkan,
+    di berikan planning yang terbaik,
+    mendapatkan apa yang terbaik se terbaiknya buat lo,
+    jadi tahun yang penuh kabar bahagiaa ✨<br><br>
+    I hope to hear happy news that will 
+    make you so happy in these 20 years ✨ <br><br>
+
+    have a nice day for today and beyonds yaa faa 🌸<br><br>
+    and always remember, My shoulder is ready to listen 
+    to your complaints whenever and wherever. ✨
+  </h1>
+  <h2 class="mt-4 animate__animated animate__fadeIn">- engineering boys 😝 -</h2>
+
+  <button onclick="location.reload()"
+  class="mt-5 w-full bg-slate-600 text-white p-2 rounded hover:bg-slate-900">
+  Tutup
+  </button>
+  `;
+}
+</script>
+
+</body>
+</html>
